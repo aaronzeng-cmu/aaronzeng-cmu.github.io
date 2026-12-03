@@ -36,7 +36,12 @@ ninja.data = [{
           section: "News",},{id: "news-presented-modulating-cerebrospinal-fluid-pulsatility-during-sleep-with-closed-loop-auditory-stimulation-in-young-and-older-adults-at-neuroscience-2026-nanosymposium-nano42-07-sleep-systems-in-health-and-disease-in-washington-dc",
           title: 'Presented Modulating Cerebrospinal Fluid Pulsatility during Sleep with Closed-Loop Auditory Stimulation in Young...',
           description: "",
-          section: "News",},{id: "projects-how-to-make-almost-anything",
+          section: "News",},{id: "projects-focus-session",
+          title: 'Focus Session',
+          description: "A focus timer with a 15-minute prepare window, a 45-minute focus, and a streak. Runs in your browser.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/focus_session/";
+            },},{id: "projects-how-to-make-almost-anything",
           title: 'How to Make (Almost) Anything',
           description: "I am taking HTMAA and will be highlighting my fabrication projects here.",
           section: "Projects",handler: () => {
