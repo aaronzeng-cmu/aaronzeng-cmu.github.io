@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#121418" />
+    <meta name="description" content="A focus timer: a 15-minute prepare window, then 45 minutes of focus. Keeps your streak in your own browser." />
+    <title>Focus Session</title>
+    <link
+      rel="icon"
+      id="favicon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23c9c2b4' stroke-width='5'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="engine.js" defer></script>
+    <script src="store.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body data-phase="idle">
+    <div class="glow" aria-hidden="true"></div>
+
+    <div id="banners"></div>
+
+    <header class="topbar" id="topbar">
+      <div class="brand">
+        <a id="backLink" class="back-link" href="../" aria-label="Back to projects" hidden
+          ><span aria-hidden="true">&larr;</span><span class="label">Projects</span></a
+        >
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <circle class="ring" cx="12" cy="12" r="9" fill="none" stroke-width="2" />
+          <path class="arc" d="M12 3 A9 9 0 0 1 21 12" fill="none" stroke-width="2.6" stroke-linecap="round" />
+        </svg>
+        <span class="name">Focus Session</span>
+      </div>
+      <nav class="tools" aria-label="Tools">
+        <button type="button" id="soundBtn" class="icon-btn" aria-pressed="true" title="Sound on (M)">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" />
+            <path class="on-only" d="M15.5 9a4.2 4.2 0 0 1 0 6" />
+            <path class="on-only" d="M18.2 6.5a7.8 7.8 0 0 1 0 11" />
+            <path class="off-only" d="M16 9.5l5 5M21 9.5l-5 5" />
+          </svg>
+          <span class="lock-dot" aria-hidden="true"></span>
+          <span class="sr-only" id="soundLabel">Sound</span>
+        </button>
+        <button type="button" id="notifyBtn" class="icon-btn" aria-pressed="false" title="Desktop notifications" hidden>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z" />
+            <path d="M10 20.5a2.2 2.2 0 0 0 4 0" />
+            <path class="off-only" d="M4 4l16 16" />
+          </svg>
+          <span class="sr-only">Desktop notifications</span>
+        </button>
+        <button type="button" id="historyBtn" class="tool-btn" aria-expanded="false" aria-controls="drawer" title="History (H)">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1" />
+            <path d="M3.5 4.5v4h4" />
+            <path d="M12 7.5V12l3 2" />
+          </svg>
+          <span class="label">History</span>
+        </button>
+        <button type="button" id="helpBtn" class="icon-btn" aria-expanded="false" aria-controls="helpPop" title="How it works (?)">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6" />
+            <path d="M12 17.2h.01" />
+          </svg>
+          <span class="sr-only">How it works</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="stage" id="stage">
+      <section class="dial-wrap" aria-label="Timer">
+        <svg class="dial" viewBox="0 0 400 400" aria-hidden="true">
+          <circle class="face" cx="200" cy="200" r="192" />
+          <g id="ticks"></g>
+          <circle class="track" cx="200" cy="200" r="150" />
+          <circle
+            id="arc"
+            class="arc"
+            cx="200"
+            cy="200"
+            r="150"
+            pathLength="1"
+            stroke-dasharray="0 1"
+            transform="rotate(-90 200 200)"
+            visibility="hidden"
+          />
+          <circle id="head" class="head" cx="200" cy="50" r="7" visibility="hidden" />
+        </svg>
+        <div class="readout">
+          <div id="phaseLabel" class="phase-label">Ready</div>
+          <div id="time" class="time" role="timer" aria-live="off">15:00</div>
+          <div id="subline" class="subline">then 45:00 of focus</div>
+          <div id="newBest" class="new-best" hidden>New best</div>
+        </div>
+      </section>
+
+      <section class="controls" id="controls">
+        <div id="message" class="message" hidden>
+          <p id="msgMain" class="msg-main"></p>
+          <p id="msgSub" class="msg-sub"></p>
+        </div>
+
+        <div id="intentionRow" class="intention" hidden>
+          <label for="intention" class="sr-only">What will you focus on? (optional)</label>
+          <input id="intention" type="text" autocomplete="off" spellcheck="true" placeholder="What will you focus on? (optional)" />
+          <span id="intentionCount" class="count" aria-hidden="true" hidden></span>
+        </div>
+        <p id="intentionKeys" class="field-hint" hidden><kbd>Enter</kbd> saves · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> starts focus</p>
+
+        <div id="intentionShow" class="intention-show" hidden>
+          <span id="intentionText" class="text"></span>
+          <button type="button" id="intentionEdit" class="pencil" title="Edit note">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z" />
+              <path d="M13.5 6.5l4 4" />
+            </svg>
+            <span class="sr-only">Edit note</span>
+          </button>
+        </div>
+        <button type="button" id="addNote" class="ghost-link" hidden>Add a note</button>
+
+        <button type="button" id="primaryBtn" class="primary"><span id="primaryLabel">Prepare</span><kbd id="primaryKey">Space</kbd></button>
+
+        <div class="secondary-row">
+          <button type="button" id="secondaryBtn" class="link-btn" hidden></button>
+        </div>
+        <p id="hint" class="hint" hidden></p>
+
+        <div id="confirm" class="confirm" role="group" aria-labelledby="confirmText" hidden>
+          <p id="confirmText"></p>
+          <div class="actions">
+            <button type="button" id="confirmKeep" class="btn keep"></button>
+            <button type="button" id="confirmGo" class="btn danger"></button>
+          </div>
+        </div>
+      </section>
+
+      <ol id="howto" class="howto" hidden>
+        <li>
+          <b>1</b><span><strong>Prepare</strong> — 15 minutes to get ready</span>
+        </li>
+        <li><b>2</b><span>Start focus before the window closes</span></li>
+        <li><b>3</b><span>Finish 45 minutes to grow your streak</span></li>
+      </ol>
+
+      <section class="streak-band" id="streakBand" aria-label="Streak">
+        <div class="streak-main">
+          <svg id="ember" class="ember cold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12.6 2.5c.4 3-1.6 4.6-3.2 6.4C7.7 10.8 6.5 12.6 6.5 15a5.5 5.5 0 0 0 11 0c0-2.4-1.1-4-2.2-5.3.1 1.6-.6 2.8-1.8 3.3.6-3.6-.2-7.4-.9-10.5z"
+            />
+          </svg>
+          <span id="streakNum" class="streak-num">0</span>
+          <span class="streak-label">in a row</span>
+        </div>
+        <div class="stat">Best <strong id="bestNum">0</strong></div>
+        <div class="stat">Today <strong id="todayNum">0</strong></div>
+        <div class="days-wrap">
+          <span class="days-label" aria-hidden="true">14 days</span>
+          <ul id="days" class="days" role="img" aria-label="Last 14 days"></ul>
+        </div>
+      </section>
+    </main>
+
+    <div id="scrim" class="scrim" hidden></div>
+    <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+      <div class="drawer-head">
+        <h2 id="drawerTitle">History</h2>
+        <button type="button" id="drawerClose" class="icon-btn" title="Close (Esc)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+          <span class="sr-only">Close history</span>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <section>
+          <dl class="summary">
+            <div>
+              <dt>Sessions completed</dt>
+              <dd id="sumCompleted">0</dd>
+            </div>
+            <div>
+              <dt>Hours focused</dt>
+              <dd id="sumHours">0</dd>
+            </div>
+            <div>
+              <dt>Best streak</dt>
+              <dd id="sumBest">0</dd>
+            </div>
+            <div>
+              <dt>Typical prep</dt>
+              <dd id="sumPrep">—</dd>
+            </div>
+          </dl>
+        </section>
+        <section>
+          <h3>Last 14 days</h3>
+          <ul id="daysLarge" class="days-large"></ul>
+        </section>
+        <section>
+          <h3 id="recentTitle">Recent</h3>
+          <ul id="recent" class="recent"></ul>
+          <p id="recentEmpty" class="empty-note">Your sessions appear here once your first one ends.</p>
+        </section>
+        <section class="backup">
+          <h3>Backup</h3>
+          <p>Your history lives in this browser only. Export a backup now and then.</p>
+          <div class="actions">
+            <button type="button" id="exportBtn" class="btn">Export backup</button>
+            <button type="button" id="importBtn" class="btn">Import backup</button>
+          </div>
+          <p id="importNote" class="field-note" hidden>Import is available when no session is running.</p>
+          <div id="importConfirm" class="confirm" role="group" aria-labelledby="importText" hidden>
+            <p id="importText"></p>
+            <div class="actions">
+              <button type="button" id="importKeep" class="btn keep">Keep current</button>
+              <button type="button" id="importGo" class="btn danger">Replace</button>
+            </div>
+          </div>
+          <input type="file" id="importFile" accept=".json,application/json" hidden />
+        </section>
+      </div>
+    </aside>
+
+    <div id="helpPop" class="popover" role="dialog" aria-labelledby="helpTitle" tabindex="-1" hidden>
+      <h2 id="helpTitle">How it works</h2>
+      <ul>
+        <li><strong>Prepare</strong> opens a 15-minute window to get ready.</li>
+        <li>Start focus before the window closes; focus runs 45 minutes, no pause.</li>
+        <li>
+          Each finished focus adds 1 to your streak. A closed window, a cancel after the first minute, or ending early resets it. Your best stays.
+        </li>
+        <li>Undo is free in the first minute of Prepare.</li>
+      </ul>
+      <dl>
+        <dt><kbd>Space</kbd></dt>
+        <dd>Prepare / Start focus</dd>
+        <dt><kbd>Ctrl</kbd>+<kbd>Enter</kbd></dt>
+        <dd>Start focus from the note field</dd>
+        <dt><kbd>M</kbd></dt>
+        <dd>Sound on/off</dd>
+        <dt><kbd>H</kbd></dt>
+        <dd>History</dd>
+        <dt><kbd>Esc</kbd></dt>
+        <dd>Close</dd>
+      </dl>
+    </div>
+
+    <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <div id="testBadge" class="test-badge" hidden>TEST MODE · separate data</div>
+
+    <noscript>
+      <p class="noscript">Focus Session needs JavaScript to run.</p>
+    </noscript>
+  </body>
+</html>

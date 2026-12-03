@@ -14,3 +14,6 @@ vendor
 # Local-only: redesign samples and Claude preview config
 _design-samples/
 .claude/
+
+# Agent notes (local only)
+/.agent-docs/
