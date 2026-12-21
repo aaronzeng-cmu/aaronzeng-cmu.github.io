@@ -238,46 +238,129 @@
   "publications": [
     {
       "name": "Closed-loop auditory stimulation in phase with slow waves during sleep enhances cerebrospinal fluid flow in humans",
-      "publisher": "Science Translational Medicine",
+      "publisher": "Science Translational Medicine, 18(866), eaea5469 (2026)",
       "releaseDate": "2026-09-09",
       "url": "https://doi.org/10.1126/scitranslmed.aea5469",
-      "summary": "Co-author. Closed-loop auditory stimulation aligned with sleep slow waves enhances cerebrospinal fluid flow in humans."
+      "summary": "Levitt, J., Zeng, X., Yang, Z., Jacob, L. P. L., Lewis, L. D."
+    },
+    {
+      "name": "Automated Photonic Waveguide Loss Measurement Using Out-scattering Light Method",
+      "publisher": "Integrated Systems: Data Driven Engineering, Springer, pp. 3–24 (2024)",
+      "releaseDate": "2024-09-16",
+      "url": "https://doi.org/10.1007/978-3-031-53652-6_1",
+      "summary": "Zeng, X., Reddy, J. W., Chamanzar, M."
+    },
+    {
+      "name": "Dynamic gating of perceptual flexibility by non-classically responsive cortical neurons",
+      "publisher": "Research Square, preprint (2024)",
+      "releaseDate": "2024-07-23",
+      "url": "https://doi.org/10.21203/rs.3.rs-4650869/v1",
+      "summary": "Toth, J., Sidleck, B., Lombardi, O., Hou, T., Eldo, A., Kerlin, M., Zeng, X., Saeed, D., Agarwal, P., Leonard, D., Andrino, L., Inbar, T., Malina, M., Insanally, M. N."
+    },
+    {
+      "name": "Modulating cerebrospinal fluid pulsatility during sleep with closed-loop auditory stimulation in young and older adults",
+      "publisher": "Society for Neuroscience, Washington, D.C., USA, Nov 14-18, 2026",
+      "releaseDate": "2026-11-14",
+      "url": "/publications/#zeng2026csf_pulsatility",
+      "summary": "Zeng, X., Levitt, J., Lewis, L. D."
+    },
+    {
+      "name": "Dynamic gating of perceptual flexibility by non-classically responsive cortical neurons",
+      "publisher": "Society for Neuroscience, Washington, D.C., USA, Nov 14–18, 2026, Poster PSTR016.08",
+      "releaseDate": "2026-11-14",
+      "url": "/publications/#eldo2026dynamic_sfn",
+      "summary": "Eldo, A., Toth, J., Sidleck, B., Lombardi, O., Hou, T., Kerlin, M., Zeng, X., Saeed, D., Agarwal, P., Leonard, D., Andrino, L., Inbar, T., Malina, M., Insanally, M. N."
+    },
+    {
+      "name": "Dynamic gating of perceptual flexibility by non-classically responsive cortical neurons",
+      "publisher": "Computational and Systems Neuroscience (COSYNE), Lisbon, Portugal, Mar 12–15, 2026, Poster 3-149",
+      "releaseDate": "2026-03-12",
+      "url": "/publications/#toth2026dynamic_cosyne",
+      "summary": "Toth, J., Sidleck, B., Lombardi, O., Hou, T., Eldo, A., Kerlin, M., Zeng, X., Saeed, D., Agarwal, P., Leonard, D., Andrino, L., Inbar, T., Malina, M., Insanally, M. N."
     },
     {
       "name": "Auditory Stimulation During Sleep Modulates CSF Flow via Dual Slow-Wave and High Frequency Pathways",
-      "publisher": "Society for Neuroscience, San Diego, USA",
+      "publisher": "Society for Neuroscience, San Diego, USA, Nov 15-19, 2025",
       "releaseDate": "2025-11-15",
-      "summary": "First author conference presentation"
+      "url": "/publications/#zeng2025auditory",
+      "summary": "Zeng, X., Levitt, J., Lewis, L. D."
+    },
+    {
+      "name": "Contributions and synaptic basis of diverse cortical neuron responses to flexible task performance",
+      "publisher": "Society for Neuroscience, San Diego, CA, USA, Nov 15–19, 2025, Poster PSTR121.07",
+      "releaseDate": "2025-11-15",
+      "url": "/publications/#yu2025contributions_sfn",
+      "summary": "Yu, G., Zeng, X., Albanna, B. F., Insanally, M."
+    },
+    {
+      "name": "Dynamic gating of perceptual flexibility by non-classically responsive cortical neurons",
+      "publisher": "Society for Neuroscience, San Diego, CA, USA, Nov 15–19, 2025, Poster PSTR121.09",
+      "releaseDate": "2025-11-15",
+      "url": "/publications/#toth2025dynamic_sfn",
+      "summary": "Toth, J. M. K., Sidleck, B., Eldo, A., Lombardi, O., Hou, T., Kerlin, M., Zeng, X., Saeed, D., Agarwal, P., Leonard, D., Andrino, L., Inbar, T., Malina, M., Insanally, M."
+    },
+    {
+      "name": "Contributions and synaptic basis of diverse cortical neuron responses to flexible task performance",
+      "publisher": "Computational and Systems Neuroscience (COSYNE), Montreal, Canada, Mar 27–30, 2025, Poster 1-068",
+      "releaseDate": "2025-03-27",
+      "url": "/publications/#zeng2025contributions_cosyne",
+      "summary": "Zeng, X., Albanna, B., Yu, G., Insanally, M. Zeng was first author but could not attend due to travel constraints. The program lists Badr Albanna first."
+    },
+    {
+      "name": "Contributions and synaptic basis of diverse cortical neuron responses to flexible task performance",
+      "publisher": "Society for Neuroscience, Chicago, IL, USA, Oct 5–9, 2024, Poster PSTR115.05",
+      "releaseDate": "2024-10-05",
+      "url": "/publications/#zeng2024contributions_sfn",
+      "summary": "Zeng, X., Albanna, B. F., Insanally, M."
     },
     {
       "name": "Dynamic gating of perceptual flexibility by non-classically responsive neurons",
-      "publisher": "Manuscript in review",
-      "releaseDate": "2024-01-01",
-      "summary": "Co-authored paper on Bayesian ensemble neural decoding"
-    },
-    {
-      "name": "Automated Photonic Waveguide Loss Measurement using Out-scattering Light Method",
-      "publisher": "Integrated Systems Design and Technology Conference 2023",
-      "releaseDate": "2023-01-01",
-      "summary": "First author paper publication"
-    },
-    {
-      "name": "Contributions and synaptic basis of diverse cortical neuron response to flexible task performance",
-      "publisher": "Society for Neuroscience / COSYNE",
+      "publisher": "Society for Neuroscience, Chicago, IL, USA, Oct 5–9, 2024, Poster PSTR220.07",
       "releaseDate": "2024-10-05",
-      "summary": "First author conference presentations"
+      "url": "/publications/#toth2024dynamic_sfn",
+      "summary": "Toth, J. M. K., Sidleck, B., Lombardi, O., Hou, T., Eldo, A., Kerlin, M., Zeng, X., Saeed, D., Agarwal, P., Leonard, D., Andrino, L., Inbar, T., Malina, M., Insanally, M. N."
+    },
+    {
+      "name": "Dynamic gating of perceptual flexibility by diverse cortical responses",
+      "publisher": "Computational and Systems Neuroscience (COSYNE), Lisbon, Portugal, Feb 29–Mar 3, 2024, Poster 3-102",
+      "releaseDate": "2024-02-29",
+      "url": "/publications/#hou2024dynamic_cosyne",
+      "summary": "Hou, T., Toth, J., Sidleck, B., Lombardi, O., Eldo, A., Saeed, D., Kerlin, M., Zeng, X., Agarwal, P., Leonard, D., Andrino, L., Inbar, T., Insanally, M."
+    },
+    {
+      "name": "Dynamic gating of perceptual flexibility by diverse cortical responses",
+      "publisher": "Society for Neuroscience, Washington, D.C., USA, Nov 11–15, 2023, Poster PSTR342.20",
+      "releaseDate": "2023-11-11",
+      "url": "/publications/#hou2023dynamic",
+      "summary": "Hou, T., Sidleck, B., Toth, J., Lombardi, O., Eldo, A., Agarwal, P., Saeed, D., Leonard, D., Andrino, L., Kerlin, M., Zeng, X., Insanally, M."
     },
     {
       "name": "RLS Harmonic Powerline Noise Cancellation in Radial Nerve Recording",
       "publisher": "North American Neuromodulation Society Virtual Meeting",
       "releaseDate": "2021-01-15",
-      "summary": "First author conference publication"
+      "url": "/publications/#zeng2021rls",
+      "summary": "Zeng, X., Lerman, I., Bu, Y., Kimball, D."
     },
     {
       "name": "Capturing the Magnetic Signature of Small Fiber Neuronal Activity",
       "publisher": "North American Neuromodulation Society Virtual Meeting",
       "releaseDate": "2021-01-15",
-      "summary": "Co-authored conference publication"
+      "url": "/publications/#bu2021magnetic",
+      "summary": "Bu, Y., Lerman, I., Borna, A., Coleman, T., Rao, R., Huang, M., Shah, V., Kimball, D., Morton, T., Zeng, X."
+    },
+    {
+      "name": "RLS Harmonic Powerline Noise Cancellation in Median Nerve Recording",
+      "publisher": "UC San Diego Summer Research Conference, 2020",
+      "releaseDate": "2020",
+      "url": "/publications/#zeng2020src",
+      "summary": "Zeng, X."
+    },
+    {
+      "name": "The Integration of Graphene Electrodes and Miniature Microscope in In Vivo Sampling",
+      "publisher": "UC San Diego Summer Research Conference, 2019",
+      "releaseDate": "2019",
+      "url": "/publications/#zeng2019src",
+      "summary": "Zeng, X."
     }
   ],
   "skills": [
