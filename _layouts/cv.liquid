@@ -86,9 +86,15 @@ layout: default
             {% endunless %}
           {% endif %}
           {% if data[0] == 'meta' or data[1].size == 0 %} {% continue %} {% endif %}
+          {% comment %} Display names come from the page's cv_section_titles; JSON Resume keys stay as they are. {% endcomment %}
+          {% assign section_key = data[0] %}
+          {% assign section_title = section_key | capitalize %}
+          {% if page.cv_section_titles[section_key] %}
+            {% assign section_title = page.cv_section_titles[section_key] %}
+          {% endif %}
           <a class="anchor" id="{{ data[0] }}"></a>
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ data[0] | capitalize }}</h3>
+            <h3 class="card-title font-weight-medium">{{ section_title }}</h3>
             <div>
               {% case data[0] %}
                 {% when 'basics' %}

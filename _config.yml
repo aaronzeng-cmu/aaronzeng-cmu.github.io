@@ -302,7 +302,7 @@ scholar:
   type_names:
     article: papers
     talk: talks
-    inproceedings: conferences
+    inproceedings: conference abstracts
 
 # Display different badges withs stats for your publications
 # Customize badge behavior in _layouts/bib.liquid

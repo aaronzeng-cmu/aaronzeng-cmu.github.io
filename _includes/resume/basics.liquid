@@ -8,9 +8,14 @@
       {% continue %}
     {% endif %}
 
+    {% assign row_key = content[0] %}
+    {% assign row_label = row_key | capitalize %}
+    {% if page.cv_basics_labels[row_key] %}
+      {% assign row_label = page.cv_basics_labels[row_key] %}
+    {% endif %}
     <tr>
       <td class="p-1 pr-2 font-weight-bold">
-        <b>{{ content[0] | capitalize }}</b>
+        <b>{{ row_label }}</b>
       </td>
       <td class="p-1 pl-2 font-weight-light text">
         {% if content[0] == 'url' %}

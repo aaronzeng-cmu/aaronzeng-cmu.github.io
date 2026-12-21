@@ -106,6 +106,16 @@
   "volunteer": [
     {
       "organization": "Society for Neuroscience",
+      "location": "Washington, DC",
+      "position": "Nanosymposium Speaker (First Author)",
+      "url": "https://www.sfn.org/",
+      "startDate": "2026-11-14",
+      "endDate": "2026-11-18",
+      "summary": "Modulating Cerebrospinal Fluid Pulsatility during Sleep with Closed-Loop Auditory Stimulation in Young and Older Adults",
+      "highlights": ["Nanosymposium NANO42.07: Sleep Systems in Health and Disease"]
+    },
+    {
+      "organization": "Society for Neuroscience",
       "location": "San Diego, CA",
       "position": "Conference Presenter (First Author)",
       "url": "https://www.sfn.org/",
