@@ -2,6 +2,7 @@
 layout: page
 title: Focus Session
 description: A focus timer with a 15-minute prepare window, a 45-minute focus, and a streak. Runs in your browser.
+img: assets/img/projects/focus_session.jpg
 redirect: /projects/focus-session/
 importance: 2
 category: fun

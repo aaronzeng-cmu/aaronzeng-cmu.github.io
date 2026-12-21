@@ -2,7 +2,6 @@
 layout: page
 title: Projects
 permalink: /projects/
-description: Work in progress.
 nav: true
 nav_order: 3
 display_categories: false
