@@ -298,9 +298,10 @@ scholar:
   query: "@*"
   group_by: type
   group_order: ascending
-  type_order: [article, talk, inproceedings]
+  type_order: [article, incollection, talk, inproceedings]
   type_names:
     article: papers
+    incollection: book chapters
     talk: talks
     inproceedings: conference abstracts
 

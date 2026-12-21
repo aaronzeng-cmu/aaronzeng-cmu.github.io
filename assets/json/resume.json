@@ -27,6 +27,48 @@
       }
     ]
   },
+  "education": [
+    {
+      "institution": "Massachusetts Institute of Technology",
+      "location": "Cambridge, MA",
+      "url": "https://www.mit.edu/",
+      "area": "Electrical Engineering and Computer Science",
+      "studyType": "PhD",
+      "startDate": "2024-09-01",
+      "endDate": "2029-06-01",
+      "score": "5.00/5.00",
+      "courses": ["Functional Magnetic Resonance Imaging: Data Acquisition and Analysis"]
+    },
+    {
+      "institution": "Carnegie Mellon University",
+      "location": "Pittsburgh, PA",
+      "url": "https://www.cmu.edu/",
+      "area": "Electrical and Computer Engineering",
+      "studyType": "Master",
+      "startDate": "2021-09-01",
+      "endDate": "2023-12-01",
+      "score": "4.00/4.00",
+      "courses": [
+        "Intro to Deep Learning",
+        "Machine Learning for Signal Processing",
+        "Neuroengineering Laboratory",
+        "Advanced System Neuroscience",
+        "Micro and Nano Systems Fabrication",
+        "Nano-Bio-Photonics"
+      ]
+    },
+    {
+      "institution": "University of California San Diego",
+      "location": "La Jolla, CA",
+      "url": "https://www.ucsd.edu/",
+      "area": "Electrical and Computer Engineering (Minor in Cognitive Science)",
+      "studyType": "Bachelor",
+      "startDate": "2016-09-01",
+      "endDate": "2020-12-01",
+      "score": "3.91/4.00",
+      "courses": ["Cognitive Neuroscience", "Linear Electronic Systems", "Introduction to Digital Design", "Components and Circuits Laboratory"]
+    }
+  ],
   "work": [
     {
       "name": "Lewis Lab, Massachusetts Institute of Technology",
@@ -101,111 +143,6 @@
         "Designed, assembled, and tested an Altium PCB for an amplifier used in in vivo neural recording",
         "Reduced the redesigned amplifier-board footprint to approximately 3 cm x 1 cm, more than twofold smaller than the previous design"
       ]
-    }
-  ],
-  "volunteer": [
-    {
-      "organization": "Society for Neuroscience",
-      "location": "Washington, DC",
-      "position": "Nanosymposium Speaker (First Author)",
-      "url": "https://www.sfn.org/",
-      "startDate": "2026-11-14",
-      "endDate": "2026-11-18",
-      "summary": "Modulating Cerebrospinal Fluid Pulsatility during Sleep with Closed-Loop Auditory Stimulation in Young and Older Adults",
-      "highlights": ["Nanosymposium NANO42.07: Sleep Systems in Health and Disease"]
-    },
-    {
-      "organization": "Society for Neuroscience",
-      "location": "San Diego, CA",
-      "position": "Conference Presenter (First Author)",
-      "url": "https://www.sfn.org/",
-      "startDate": "2025-11-15",
-      "endDate": "2025-11-19",
-      "summary": "Auditory Stimulation During Sleep Modulates CSF Flow via Dual Slow-Wave and High Frequency Pathways",
-      "highlights": []
-    },
-    {
-      "organization": "Society for Neuroscience",
-      "location": "Chicago, IL",
-      "position": "Conference Presenter (First Author)",
-      "url": "https://www.sfn.org/",
-      "startDate": "2024-10-05",
-      "endDate": "2024-10-09",
-      "summary": "Contributions and synaptic basis of diverse cortical neuron responses to flexible task performance",
-      "highlights": []
-    },
-    {
-      "organization": "COSYNE",
-      "location": "Montreal, Canada",
-      "position": "Poster 1-068 (First Author)",
-      "url": "https://www.cosyne.org/",
-      "startDate": "2025-03-27",
-      "endDate": "2025-03-30",
-      "summary": "Contributions and synaptic basis of diverse cortical neuron responses to flexible task performance",
-      "highlights": ["Could not attend due to travel constraints. The program lists Badr Albanna first."]
-    }
-  ],
-  "education": [
-    {
-      "institution": "Massachusetts Institute of Technology",
-      "location": "Cambridge, MA",
-      "url": "https://www.mit.edu/",
-      "area": "Electrical Engineering and Computer Science",
-      "studyType": "PhD",
-      "startDate": "2024-09-01",
-      "endDate": "2029-06-01",
-      "score": "5.00/5.00",
-      "courses": ["Functional Magnetic Resonance Imaging: Data Acquisition and Analysis"]
-    },
-    {
-      "institution": "Carnegie Mellon University",
-      "location": "Pittsburgh, PA",
-      "url": "https://www.cmu.edu/",
-      "area": "Electrical and Computer Engineering",
-      "studyType": "Master",
-      "startDate": "2021-09-01",
-      "endDate": "2023-12-01",
-      "score": "4.00/4.00",
-      "courses": [
-        "Intro to Deep Learning",
-        "Machine Learning for Signal Processing",
-        "Neuroengineering Laboratory",
-        "Advanced System Neuroscience",
-        "Micro and Nano Systems Fabrication",
-        "Nano-Bio-Photonics"
-      ]
-    },
-    {
-      "institution": "University of California San Diego",
-      "location": "La Jolla, CA",
-      "url": "https://www.ucsd.edu/",
-      "area": "Electrical and Computer Engineering (Minor in Cognitive Science)",
-      "studyType": "Bachelor",
-      "startDate": "2016-09-01",
-      "endDate": "2020-12-01",
-      "score": "3.91/4.00",
-      "courses": ["Cognitive Neuroscience", "Linear Electronic Systems", "Introduction to Digital Design", "Components and Circuits Laboratory"]
-    }
-  ],
-  "awards": [
-    {
-      "title": "EECS MathWorks Fellowship",
-      "date": "2026-01-01",
-      "awarder": "Massachusetts Institute of Technology",
-      "summary": "Electrical Engineering and Computer Science"
-    },
-    {
-      "title": "MIT Artificial Intelligence and Wellness Fellowship",
-      "date": "2025-01-01",
-      "awarder": "Massachusetts Institute of Technology",
-      "summary": ""
-    },
-    {
-      "title": "Magna Cum Laude",
-      "date": "2020-12-01",
-      "awarder": "University of California San Diego",
-      "url": "https://www.ucsd.edu/",
-      "summary": "Bachelor's degree in Electrical and Computer Engineering"
     }
   ],
   "publications": [
@@ -321,6 +258,104 @@
       "summary": "Zeng, X."
     }
   ],
+  "volunteer": [
+    {
+      "organization": "Society for Neuroscience",
+      "location": "Washington, DC",
+      "position": "Nanosymposium Speaker (First Author)",
+      "url": "https://www.sfn.org/",
+      "startDate": "2026-11-14",
+      "endDate": "2026-11-18",
+      "summary": "Modulating Cerebrospinal Fluid Pulsatility during Sleep with Closed-Loop Auditory Stimulation in Young and Older Adults",
+      "highlights": ["Nanosymposium NANO42.07: Sleep Systems in Health and Disease"]
+    },
+    {
+      "organization": "Society for Neuroscience",
+      "location": "San Diego, CA",
+      "position": "Conference Presenter (First Author)",
+      "url": "https://www.sfn.org/",
+      "startDate": "2025-11-15",
+      "endDate": "2025-11-19",
+      "summary": "Auditory Stimulation During Sleep Modulates CSF Flow via Dual Slow-Wave and High Frequency Pathways",
+      "highlights": []
+    },
+    {
+      "organization": "Society for Neuroscience",
+      "location": "Chicago, IL",
+      "position": "Conference Presenter (First Author)",
+      "url": "https://www.sfn.org/",
+      "startDate": "2024-10-05",
+      "endDate": "2024-10-09",
+      "summary": "Contributions and synaptic basis of diverse cortical neuron responses to flexible task performance",
+      "highlights": []
+    },
+    {
+      "organization": "COSYNE",
+      "location": "Montreal, Canada",
+      "position": "Poster 1-068 (First Author)",
+      "url": "https://www.cosyne.org/",
+      "startDate": "2025-03-27",
+      "endDate": "2025-03-30",
+      "summary": "Contributions and synaptic basis of diverse cortical neuron responses to flexible task performance",
+      "highlights": ["Could not attend due to travel constraints. The program lists Badr Albanna first."]
+    }
+  ],
+  "awards": [
+    {
+      "title": "EECS MathWorks Fellowship",
+      "date": "2026-01-01",
+      "awarder": "Massachusetts Institute of Technology",
+      "summary": "Electrical Engineering and Computer Science"
+    },
+    {
+      "title": "MIT Artificial Intelligence and Wellness Fellowship",
+      "date": "2025-01-01",
+      "awarder": "Massachusetts Institute of Technology",
+      "summary": ""
+    },
+    {
+      "title": "Magna Cum Laude",
+      "date": "2020-12-01",
+      "awarder": "University of California San Diego",
+      "url": "https://www.ucsd.edu/",
+      "summary": "Bachelor's degree in Electrical and Computer Engineering"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Closed-loop Auditory Modulation of Cerebrospinal Fluid during Sleep",
+      "summary": "Real-time EEG phase prediction for closed-loop auditory stimulation of cerebrospinal fluid flow during sleep",
+      "startDate": "2024-09-01",
+      "endDate": "",
+      "url": "https://doi.org/10.1126/scitranslmed.aea5469"
+    },
+    {
+      "name": "Deep Learning Automatic Fake News Detection",
+      "summary": "BERT-based language model to extract relevant evidence and classify misinformation from political statements, achieving 72% two-way accuracy",
+      "startDate": "2022-09-01",
+      "endDate": "2022-12-01"
+    },
+    {
+      "name": "EEG-based Music Recommendation",
+      "summary": "KNN system to detect musical preferences from EEG and update recommendations in real-time",
+      "startDate": "2022-09-01",
+      "endDate": "2022-12-01"
+    },
+    {
+      "name": "Bayesian Ensemble Neural Decoding",
+      "summary": "Ensemble decoder incorporating multiple neurons to predict mouse auditory discrimination behavior",
+      "startDate": "2023-05-01",
+      "endDate": "2024-08-01",
+      "url": "https://www.insanallylab.com/"
+    },
+    {
+      "name": "Neural Probe Waveguide Characterization System",
+      "summary": "Light-scattering characterization with robotics, computer vision, and signal processing",
+      "startDate": "2022-05-01",
+      "endDate": "2023-04-01",
+      "url": "https://www.chamanzarlab.com/"
+    }
+  ],
   "skills": [
     {
       "name": "Programming and Machine Learning",
@@ -376,41 +411,6 @@
     {
       "name": "Professor Badr F. Albanna",
       "reference": "Neuroscience, University of Pittsburgh School of Medicine. Email: badr.albanna@gmail.com"
-    }
-  ],
-  "projects": [
-    {
-      "name": "Closed-loop Auditory Modulation of Cerebrospinal Fluid during Sleep",
-      "summary": "Real-time EEG phase prediction for closed-loop auditory stimulation of cerebrospinal fluid flow during sleep",
-      "startDate": "2024-09-01",
-      "endDate": "",
-      "url": "https://doi.org/10.1126/scitranslmed.aea5469"
-    },
-    {
-      "name": "Deep Learning Automatic Fake News Detection",
-      "summary": "BERT-based language model to extract relevant evidence and classify misinformation from political statements, achieving 72% two-way accuracy",
-      "startDate": "2022-09-01",
-      "endDate": "2022-12-01"
-    },
-    {
-      "name": "EEG-based Music Recommendation",
-      "summary": "KNN system to detect musical preferences from EEG and update recommendations in real-time",
-      "startDate": "2022-09-01",
-      "endDate": "2022-12-01"
-    },
-    {
-      "name": "Bayesian Ensemble Neural Decoding",
-      "summary": "Ensemble decoder incorporating multiple neurons to predict mouse auditory discrimination behavior",
-      "startDate": "2023-05-01",
-      "endDate": "2024-08-01",
-      "url": "https://www.insanallylab.com/"
-    },
-    {
-      "name": "Neural Probe Waveguide Characterization System",
-      "summary": "Light-scattering characterization with robotics, computer vision, and signal processing",
-      "startDate": "2022-05-01",
-      "endDate": "2023-04-01",
-      "url": "https://www.chamanzarlab.com/"
     }
   ]
 }
