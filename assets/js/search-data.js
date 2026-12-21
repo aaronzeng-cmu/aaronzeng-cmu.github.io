@@ -18,7 +18,7 @@ ninja.data = [{
           },
         },{id: "nav-projects",
           title: "Projects",
-          description: "Work in progress.",
+          description: "",
           section: "Navigation",
           handler: () => {
             window.location.href = "/projects/";
@@ -48,7 +48,7 @@ ninja.data = [{
               window.location.href = "/projects/focus_session/";
             },},{id: "projects-how-to-make-almost-anything",
           title: 'How to Make (Almost) Anything',
-          description: "I am taking HTMAA and will be highlighting my fabrication projects here.",
+          description: "My weekly projects from MIT&#39;s How to Make (Almost) Anything in fall 2026, from laser cutting and electronics to a CNC-cut room divider.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/htmaa/";
             },},{
