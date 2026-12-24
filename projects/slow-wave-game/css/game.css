@@ -10,6 +10,7 @@
   --them: #6f9df0;
   --now-x: 70vw;
   --cue-y: 30vh;
+  --sound-button: 126px; /* room for it in the corner, with a gap */
 }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -96,6 +97,30 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 .primary:hover { background: #efa3ab; }
 .primary:active { transform: scale(.97); }
 
+/* The way back to the website: in the corner, then beside the main button on the results. Never during a round. */
+.back {
+  display: flex; align-items: center;
+  min-height: 44px; padding: 0 14px;
+  border-radius: 22px;
+  font-size: 14px; color: var(--soft);
+  text-decoration: none; white-space: nowrap;
+}
+.back:hover { color: var(--ink); }
+#back {
+  position: absolute; z-index: 1;
+  left: max(20px, env(safe-area-inset-left));
+  top: max(14px, env(safe-area-inset-top));
+  background: rgb(6 21 27 / .5);
+}
+#game[data-state="play"] #back, #game[data-state="result"] #back { display: none; }
+#result[data-final] .back {
+  min-height: 52px; padding: 0 24px;
+  border-radius: 26px;
+  box-shadow: inset 0 0 0 1.5px #56717a;
+  font-size: 17px; font-weight: 600; color: var(--ink);
+}
+#result[data-final] .back:hover { background: rgb(255 255 255 / .06); }
+
 /* What just happened, in the empty sky above the light */
 #cue {
   position: absolute;
@@ -147,7 +172,7 @@ h1 { font-size: clamp(34px, 5.4vw, 62px); }
   animation: appear .5s both;
 }
 .sheet {
-  width: 100%; max-width: 720px;
+  width: 100%; max-width: 760px;
   margin: auto;
   padding: 30px 34px 20px;
   border-radius: 20px;
@@ -195,10 +220,11 @@ h1 { font-size: clamp(34px, 5.4vw, 62px); }
   pointer-events: none;
 }
 
-.sheet .go { grid-column: 1; margin-top: 20px; }
+.sheet .go { grid-column: 1; margin-top: 20px; display: flex; align-items: center; gap: 12px; }
+.sheet .back { padding: 0 8px; }
 .sheet .more { grid-column: 2; margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; }
-#next, #go, section .quiet { transition: opacity .3s, background .15s, transform .15s; }
-section button[disabled] { opacity: 0; cursor: default; }
+#next, #go, .back, section .quiet { transition: opacity .3s, background .15s, transform .15s; }
+section button[disabled], .back[inert] { opacity: 0; cursor: default; }
 table { width: 100%; max-width: 420px; margin: 8px 0 10px; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
 th, td { padding: 5px 10px 5px 0; text-align: left; font-weight: 400; border-bottom: 1px solid #17323a; color: var(--ink); }
 thead th, th.group { color: var(--soft); }
@@ -237,7 +263,23 @@ dialog form { margin-top: 24px; }
 
 .noscript { position: absolute; inset: auto 20px 60px; }
 
+@media (max-width: 800px), (max-height: 560px) {
+  .sheet .more { grid-column: 1 / -1; margin-top: 6px; }
+}
+
+/* On a phone, upright or sideways, the buttons stay in reach while the page scrolls under them. */
+@media (max-width: 640px), (max-height: 560px) {
+  #result { padding-bottom: 0; }
+  .sheet { padding-bottom: 0; border-radius: 20px 20px 0 0; }
+  .sheet .go {
+    grid-column: 1 / -1; order: 1; align-self: end; position: sticky; bottom: 0;
+    margin: 0 -20px; padding: 22px 20px max(16px, env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, var(--sheet) 20px);
+  }
+}
+
 @media (max-width: 640px) {
+  :root { --sound-button: 52px; }
   #sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   #sound { padding: 0 11px; }
   #intro .go { flex-wrap: nowrap; gap: 16px; }
@@ -252,20 +294,17 @@ dialog form { margin-top: 24px; }
   }
   #chart { margin-top: 14px; }
   #chart[data-panels="2"] { grid-template-columns: 1fr; gap: 10px; }
-  .sheet .more { grid-column: 1; margin-top: 6px; }
-  /* The button stays in reach while the page scrolls under it. */
-  .sheet .go {
-    order: 1; align-self: end; position: sticky; bottom: 0;
-    margin: 0 -20px; padding: 22px 20px max(16px, env(safe-area-inset-bottom));
-    background: linear-gradient(transparent, var(--sheet) 20px);
-  }
-  #next { width: 100%; }
+  #next { flex: 1; padding: 0 12px; line-height: 1.2; }
+  .sheet .back { order: -1; margin-left: -8px; }
+  #result[data-final] .back { margin-left: 0; }
   dialog { padding: 22px 20px; }
 }
 
 @media (hover: none) { .keys { display: none; } }
 
 @media (max-height: 560px) {
+  /* The title starts at the very top, so the way back moves over to the sound button. */
+  #back { left: auto; right: max(20px, env(safe-area-inset-right)); margin-right: var(--sound-button); }
   #intro { top: 34px; max-width: none; }
   #intro p { margin: 8px 0 12px; max-width: 44em; }
 }

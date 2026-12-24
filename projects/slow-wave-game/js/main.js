@@ -196,11 +196,13 @@ function showReady() {
 
 /** Read out the heading, then offer the button. Someone still tapping along should not press anything by accident. */
 function offer(heading, button) {
-  heading.focus({ preventScroll: true });
-  const buttons = heading.closest('section').querySelectorAll('button');
+  const buttons = heading.closest('section').querySelectorAll('button'), links = document.querySelectorAll('.back');
   for (const b of buttons) b.disabled = true;
+  for (const a of links) a.inert = true;
+  heading.focus({ preventScroll: true });
   setTimeout(() => {
     for (const b of buttons) b.disabled = false;
+    for (const a of links) a.inert = false;
     if (document.activeElement === heading) button.focus({ preventScroll: true });
   }, 1200);
 }
