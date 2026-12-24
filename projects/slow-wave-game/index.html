@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catch the slow wave</title>
+<meta name="description" content="A one-minute timing game. Tap just before the peak of each simulated sleep wave, then compare your timing with a computer that has to predict it too.">
+<meta name="theme-color" content="#06151b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306151b'/%3E%3Cpath d='M3 20c5 0 5-10 10-10s5 13 9 13' fill='none' stroke='%23e28d96' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='19' r='4' fill='%23ffd166'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<main id="game" data-state="intro">
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <canvas id="trace" role="img" aria-label="A simulated EEG trace of slow waves, scrolling from right to left"></canvas>
+
+  <header>
+    <div id="status">
+      <p id="sleeper">Young sleeper</p>
+      <ol id="progress" aria-hidden="true"></ol>
+      <p id="tally"></p>
+    </div>
+    <button id="sound" type="button" aria-pressed="true" title="Sound">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.5v-13L7.4 9.5z"/><path class="on" d="M15.2 9.2a4 4 0 0 1 0 5.6M17.8 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="m15.5 9.5 5 5m0-5-5 5"/></svg>
+      <span>Sound on</span>
+    </button>
+  </header>
+
+  <p id="cue" aria-hidden="true"><b></b><small></small></p>
+
+  <section id="intro">
+    <h1>Catch the slow wave</h1>
+    <p>In deep sleep the brain makes slow waves, about one a second. <b>Your goal: land a sound on the peak of every wave.</b> The sound plays 100 ms after you tap, so tap before the peak.<span class="keys"> You can also click or press space.</span></p>
+    <div class="go">
+      <button id="start" class="primary" type="button">Practice first</button>
+      <button id="skip" class="quiet" type="button">Skip to the game</button>
+    </div>
+  </section>
+
+  <section id="ready" hidden aria-labelledby="ready-title">
+    <h2 id="ready-title" tabindex="-1"></h2>
+    <p id="ready-note"></p>
+    <button id="go" class="primary" type="button">Start the game</button>
+    <button id="again" class="quiet" type="button">Practice again</button>
+  </section>
+
+  <section id="result" hidden aria-labelledby="headline">
+    <div class="sheet">
+      <h2 id="headline" tabindex="-1"></h2>
+      <div id="chart"></div>
+      <p id="caption">Simulated EEG. Pink: average slow wave. Dots: sounds. Shaded: caught, within 100 ms of the peak.</p>
+      <p id="lesson"></p>
+      <div class="go"><button id="next" class="primary" type="button"></button></div>
+      <div class="more">
+        <button id="numbers-open" class="quiet" type="button" aria-expanded="false" aria-controls="numbers">Every wave in numbers</button>
+        <button class="quiet" type="button" data-about>About this simulation</button>
+      </div>
+      <table id="numbers" hidden></table>
+    </div>
+  </section>
+
+  <section id="paused" hidden>
+    <h2>Paused</h2>
+    <button id="restart" class="primary" type="button">Restart this sleeper</button>
+  </section>
+
+  <footer>
+    <p>Simulated EEG</p>
+    <button class="quiet" type="button" data-about>About this simulation</button>
+  </footer>
+
+  <dialog id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this simulation</h2>
+    <h3>Simulated</h3>
+    <p>Every wave is made in your browser from random numbers. No one’s recording is used.</p>
+    <h3>Based on research</h3>
+    <p>Peaks average 38 µV for the young sleeper and 26 µV for the older one, as measured in young and older adults by <a href="https://doi.org/10.1111/jsr.13584">Wunderlin et al. 2022</a>. Slow waves also become slower and less regular with age (<a href="https://doi.org/10.1111/jsr.70214">El Kanbi et al. 2026</a>). The faster ripples have the strength and mix of frequencies found in deep sleep in the public Sleep-EDF recordings (<a href="https://doi.org/10.13026/C2X676">Kemp et al. 2000</a>, PhysioNet).</p>
+    <h3>The 100 ms lag</h3>
+    <p>In this game, a sound comes out 100 ms after you ask for it. You and the predictor both play with that lag.</p>
+    <h3>What counts as a catch</h3>
+    <p>The sound has to land within 100 ms of the peak, before or after. The peak is the top of the slow wave underneath the ripples. This limit is a rule of the game.</p>
+    <h3>Exaggerated and simplified</h3>
+    <p>Real slow waves come and go, and their timing varies more than here. The difference between the two sleepers is turned up so you can feel it. Bumps at 2 to 4 Hz are smaller than in real sleep, so that the crest you see is close to the peak that is scored. The sea and the rings are decoration.</p>
+    <h3>The predictor</h3>
+    <p>It runs live on the same waves and is never given a later sample. It fits a sine wave to the last 1.3 seconds, extends it to the next peak, and has to decide 100 ms before its sound plays. Real sleep is harder to predict than this.</p>
+    <h3>The dashed line</h3>
+    <p>A second computer waits instead of predicting. It smooths out the ripples and calls the peak once the wave has dropped 6 µV. Its sound then needs another 100 ms.</p>
+    <h3>Your timing</h3>
+    <p>Taps are timed from the moment your device registers them. Screens and touchscreens add a small delay that this page cannot measure, so you may be slightly earlier than it says. Wireless headphones can play the sound later than it is scored.</p>
+    <form method="dialog"><button class="primary">Close</button></form>
+  </dialog>
+  <noscript><p class="noscript">This game needs JavaScript to draw the waves.</p></noscript>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
