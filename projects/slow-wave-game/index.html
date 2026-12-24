@@ -14,6 +14,8 @@
   <canvas id="sea" aria-hidden="true"></canvas>
   <canvas id="trace" role="img" aria-label="A simulated EEG trace of slow waves, scrolling from right to left"></canvas>
 
+  <a id="back" class="back" href="../" aria-label="Back to Projects">← Projects</a>
+
   <header>
     <div id="status">
       <p id="sleeper">Young sleeper</p>
@@ -50,7 +52,10 @@
       <div id="chart"></div>
       <p id="caption">Simulated EEG. Pink: average slow wave. Dots: sounds. Shaded: caught, within 100 ms of the peak.</p>
       <p id="lesson"></p>
-      <div class="go"><button id="next" class="primary" type="button"></button></div>
+      <div class="go">
+        <button id="next" class="primary" type="button"></button>
+        <a class="back" href="../" aria-label="Back to Projects">← Projects</a>
+      </div>
       <div class="more">
         <button id="numbers-open" class="quiet" type="button" aria-expanded="false" aria-controls="numbers">Every wave in numbers</button>
         <button class="quiet" type="button" data-about>About this simulation</button>
