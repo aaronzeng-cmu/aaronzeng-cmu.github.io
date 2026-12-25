@@ -34,6 +34,7 @@ interests:
   - Sleep & slow waves
   - Cerebrospinal fluid dynamics
   - EEG–fMRI
+  - Brain state decoding
   - Real-time signal processing
   - Computational modeling
 
@@ -49,7 +50,7 @@ education:
     degree: B.S., Electrical & Computer Engineering, minor in Cognitive Science
     school: UC San Diego, magna cum laude
 fellowships:
-  - EECS MathWorks Fellowship (2026)
+  - MIT EECS MathWorks Fellowship (2026)
   - MIT AI & Wellness Fellowship (2025)
 
 selected_papers: true # lists papers marked selected={true} in papers.bib
@@ -68,4 +69,4 @@ latest_posts:
 
 I am a Ph.D. student in Electrical Engineering and Computer Science at MIT, working with Dr. Laura Lewis in the Lewis Lab. My systems use machine-learning slow-oscillation phase prediction to time sound to the sleeping brain. I am a co-author of [our 2026 study in _Science Translational Medicine_](https://doi.org/10.1126/scitranslmed.aea5469).
 
-My research objective is to study brain physiology with computational modeling and build functional neuromodulation systems with engineering toolsets. Before MIT, I worked on computational neuroscience, neural decoding, medical devices, and signal processing in labs at Pitt, CMU, and UC San Diego.
+I use multimodal neural recordings, machine learning and real-time signal processing to decode brain states and design closed-loop interventions that modulate neural and physiological activity. Before MIT, I worked on computational neuroscience, neural decoding, medical devices, and signal processing in labs at Pitt, CMU, and UC San Diego.

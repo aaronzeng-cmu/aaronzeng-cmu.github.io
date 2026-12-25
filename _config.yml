@@ -652,6 +652,7 @@ jekyll_get_json:
 jsonresume:
   - basics
   - work
+  - engineering
   - education
   - publications
   - projects

@@ -12,9 +12,10 @@ toc:
 cv_section_titles:
   basics: Overview
   work: Research Experience
+  engineering: Neural Engineering and Signal Processing
   volunteer: Presentations
 cv_basics_labels:
   label: Position
   url: Website
-  summary: Research Objective
+  summary: Research Interests
 ---
