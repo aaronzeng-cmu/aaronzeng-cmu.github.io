@@ -5,7 +5,7 @@ permalink: /
 subtitle: Ph.D. Student · MIT EECS · Lewis Lab
 
 # One-sentence summary shown large under your name (markdown allowed)
-lede: I build closed-loop auditory stimulation systems that use real-time EEG to strengthen cerebrospinal fluid flow during sleep.
+lede: I study how playing sounds at precisely the right moment during sleep can influence the flow of cerebrospinal fluid in the brain.
 
 profile:
   image: profile_pic.jpg
@@ -30,13 +30,10 @@ links:
 
 # "Research" row
 interests:
-  - Closed-loop neuromodulation
   - Sleep & slow waves
   - Cerebrospinal fluid dynamics
+  - Closed-loop neuromodulation
   - EEG–fMRI
-  - Brain state decoding
-  - Real-time signal processing
-  - Computational modeling
 
 # "Recent" section, right column
 education:
@@ -67,6 +64,6 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I am a Ph.D. student in Electrical Engineering and Computer Science at MIT, working with Dr. Laura Lewis in the Lewis Lab. My systems use machine-learning slow-oscillation phase prediction to time sound to the sleeping brain. I am a co-author of [our 2026 study in _Science Translational Medicine_](https://doi.org/10.1126/scitranslmed.aea5469).
+I’m a Ph.D. student at MIT, where I work with Laura Lewis. I build systems that use live EEG signals to predict when the next slow wave will peak. In [our 2026 study in _Science Translational Medicine_](https://doi.org/10.1126/scitranslmed.aea5469), we used those predictions to time short bursts of sound.
 
-I use multimodal neural recordings, machine learning and real-time signal processing to decode brain states and design closed-loop interventions that modulate neural and physiological activity. Before MIT, I worked on computational neuroscience, neural decoding, medical devices, and signal processing in labs at Pitt, CMU, and UC San Diego.
+Before MIT, I worked on neural decoding and medical devices in labs at Pitt, Carnegie Mellon, and UC San Diego.
