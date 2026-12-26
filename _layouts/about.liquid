@@ -1,144 +1,82 @@
 ---
 layout: default
 ---
-{% comment %}
-  Scholar homepage: intro + portrait, then labelled sections (research interests,
-  news + education, selected publications). Content comes from the front matter
-  of _pages/about.md; the page body is the bio.
-{% endcomment %}
-<div class="post scholar-home">
-  <section class="home-hero">
-    <div class="home-intro">
-      {% if page.subtitle %}
-        <p class="home-kicker">{{ page.subtitle }}</p>
-      {% endif %}
-      <h1 class="home-name">
-        {%- if site.title == 'blank' -%}
-          {%- assign name_parts = site.first_name | split: ' (' -%}
-          {{ name_parts[0] }}
-          {% if site.middle_name %}{{ site.middle_name }} {% endif %}{{ site.last_name }}
-          {%- if name_parts.size > 1 %}
-            <em>({{ name_parts[1] }}</em>
-          {%- endif -%}
-        {%- else -%}
-          {{ site.title }}
-        {%- endif -%}
+{% assign socials = site.data.socials %}
+<div class="home-wrap">
+  <header class="home-grid">
+    {% include figure.liquid path=page.profile.image alt=page.profile.image_alt loading="eager" sizes="(max-width: 650px) 22vw, 175px" cache_bust=true %}
+    <div>
+      <h1>
+        {{ site.first_name | replace: '(', '<em>(' | replace: ')', ')</em>' }}
+        {{ site.last_name }}
       </h1>
-      {% if page.lede %}
-        <p class="home-lede">{{ page.lede | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
-      {% endif %}
-      <div class="home-bio">{{ content }}</div>
-      {% if page.links %}
-        <div class="home-links">
-          {% for link in page.links %}
-            {% if link.url contains '://' or link.url contains 'mailto:' %}
-              {% assign link_url = link.url %}
-            {% else %}
-              {% assign link_url = link.url | relative_url %}
-            {% endif %}
-            <a href="{{ link_url }}">{{ link.title }}</a>
-          {% endfor %}
-        </div>
-      {% endif %}
-    </div>
-
-    {% if page.profile %}
-      <div class="home-portrait">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class="home-portrait-img" sizes="(min-width: 768px) 260px, 120px"
-            alt=page.profile.image_alt cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="home-portrait-caption">{{ page.profile.more_info }}</div>
-        {% endif %}
+      <div class="home-links">
+        <a href="mailto:{{ socials.email }}">{{ socials.email }}</a>
+        <a href="{{ page.cv_pdf | relative_url }}">CV (PDF)</a>
+        <a href="https://github.com/{{ socials.github_username }}">GitHub</a>
       </div>
-    {% endif %}
+    </div>
+    <div class="home-bio">{{ content }}</div>
+  </header>
+
+  <section class="home-game" aria-labelledby="game-title">
+    <figure>
+      {% include slow-wave.liquid %}
+      <figcaption>One simulated slow wave in the game</figcaption>
+    </figure>
+    <div>
+      <h2 id="game-title">
+        <a href="{{ page.game.url | relative_url }}">{{ page.game.title }}</a>
+      </h2>
+      <p>{{ page.game.description }}</p>
+    </div>
   </section>
 
-  {% if page.interests %}
-    <section class="home-section">
-      <h2 class="home-label">Research</h2>
-      <p class="home-interests">
-        {%- for interest in page.interests -%}
-          <span>{{ interest }}</span>
-        {%- endfor -%}
-      </p>
-    </section>
-  {% endif %}
-
-  {% assign show_news = false %}
-  {% if page.announcements and page.announcements.enabled %}
-    {% assign show_news = true %}
-  {% endif %}
-  {% if show_news or page.education %}
-    <section class="home-section">
-      <h2 class="home-label">Recent</h2>
-      <div class="home-two">
-        {% if show_news %}
-          <div>
-            <h3 class="home-sublabel">
-              <a href="{{ '/news/' | relative_url }}">News</a>
-            </h3>
-            {% include news.liquid limit=true %}
-          </div>
+  {% if site.news.size > 0 %}
+    <section class="home-grid home-section">
+      <div class="home-heading">
+        <h2>Recent news</h2>
+        {% if site.news.size > page.news_limit %}
+          <a class="home-more" href="{{ '/news/' | relative_url }}">All news</a>
         {% endif %}
-        {% if page.education %}
-          <div>
-            <h3 class="home-sublabel">Education</h3>
-            <ul class="home-edu">
-              {% for item in page.education %}
-                <li>
-                  <span class="home-meta">{{ item.years }}</span>
-                  {{ item.degree }} <em>— {{ item.school }}</em>
-                </li>
-              {% endfor %}
-              {% if page.fellowships %}
-                <li class="home-honors">
-                  <span class="home-meta">Fellowships</span>
-                  {{ page.fellowships | join: ' · ' }}
-                </li>
-              {% endif %}
-            </ul>
-          </div>
-        {% endif %}
+      </div>
+      <div class="home-news">
+        {% assign updates = site.news | sort: 'date' | reverse %}
+        {% for item in updates limit: page.news_limit %}
+          <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %Y' }}</time>
+          {% if item.home_summary %}
+            {{ item.home_summary | markdownify }}
+          {% elsif item.inline %}
+            {{ item.content }}
+          {% else %}
+            <p>
+              <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+            </p>
+          {% endif %}
+        {% endfor %}
       </div>
     </section>
   {% endif %}
 
-  <!-- Latest posts -->
-  {% if page.latest_posts and page.latest_posts.enabled %}
-    <section class="home-section">
-      <h2 class="home-label">
-        Latest posts
-        <a href="{{ '/blog/' | relative_url }}">All posts →</a>
-      </h2>
-      <div>{% include latest_posts.liquid %}</div>
-    </section>
-  {% endif %}
-
-  <!-- Selected papers -->
-  {% if page.selected_papers %}
-    <section class="home-section">
-      <h2 class="home-label">
-        Selected work
-        <a href="{{ '/publications/' | relative_url }}">All publications →</a>
-      </h2>
-      <div>{% include selected_papers.liquid %}</div>
-    </section>
-  {% endif %}
-
-  <!-- Social -->
-  {% if page.social %}
-    <div class="social">
-      <div class="contact-icons">{% include social.liquid %}</div>
-      <div class="contact-note">{{ site.contact_note }}</div>
+  <section class="home-grid home-section">
+    <div class="home-heading">
+      <h2>Selected publications</h2>
+      <a class="home-more" href="{{ '/publications/' | relative_url }}">All publications</a>
     </div>
-  {% endif %}
+    {% include selected_papers.liquid %}
+  </section>
 
-  {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-    {% include newsletter.liquid center=true %}
-  {% endif %}
+  <section class="home-grid home-section home-work">
+    <div class="home-heading">
+      <h2>Also on my workbench</h2>
+      <a class="home-more" href="{{ '/projects/' | relative_url }}">All projects</a>
+    </div>
+    <div class="home-pair">
+      {% for feature in page.workbench %}
+        {% assign project = site.projects | where: 'slug', feature.slug | first %}
+        {% assign caption = feature.caption | replace: 'PROJECT_URL', project.redirect | markdownify | remove: '<p>' | remove: '</p>' %}
+        {% include figure.liquid path=project.img alt=feature.alt caption=caption sizes="(max-width: 650px) 30vw, 340px" %}
+      {% endfor %}
+    </div>
+  </section>
 </div>
