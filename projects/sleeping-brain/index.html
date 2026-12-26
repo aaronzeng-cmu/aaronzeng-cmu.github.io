@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slow waves, blood and CSF in the sleeping brain</title>
+<meta name="description" content="A head you can turn. Inside it, slow waves sweep over the sleeping brain, blood makes room, and cerebrospinal fluid flows in. With a soft sound at the right moment, more flows in.">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b14'/%3E%3Cpath d='M6 17a10 10 0 0 1 20 0' fill='none' stroke='%237debf5' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M11 18a5 5 0 0 1 10 0v7' fill='none' stroke='%23ff3d4f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/brain.css">
+<script>
+  // The largest file starts loading before the scripts do, but only where the head can be drawn.
+  if (window.WebGL2RenderingContext && window.DecompressionStream) window.anatomy = fetch('data/anatomy.bin');
+</script>
+<noscript><style>#wait { display: none; }</style></noscript>
+</head>
+<body>
+<main id="page" data-state="loading" data-line="without">
+  <canvas id="scene" role="img" aria-label="A see-through head with half of the brain inside, seen from the left. Slow waves sweep over the cortex as violet light, stronger and stronger, then weaker. Then the red blood vessels shrink, and glowing cerebrospinal fluid streams up from the spinal canal and around the brain. As the vessels swell again, it streams back down. With the sound on, a loudspeaker beside the head lights up once per wave. At the peak of the waves, the sound makes them brighter, and more fluid streams in. In an older sleeper, the waves are dimmer, and less fluid streams in. Drag it or use the arrow keys to turn the head."></canvas>
+  <img id="still" class="still" width="1200" height="1432" alt="A see-through head with half of the brain inside, seen from the left. A slow wave passes over the cortex as violet light, and glowing cerebrospinal fluid streams up from the spinal canal and around the brain, past red blood vessels." data-src="img/still.webp" hidden>
+  <noscript><img class="still" width="1200" height="1432" src="img/still.webp" alt="A see-through head with half of the brain inside, seen from the left. A slow wave passes over the cortex as violet light, and glowing cerebrospinal fluid streams up from the spinal canal and around the brain, past red blood vessels."></noscript>
+  <p id="wait">Loading the head…</p>
+  <svg id="hint" viewBox="0 0 120 30" aria-hidden="true"><path d="M10 9c20 16 80 16 100 0M10 20V8l12 1M110 20V8l-12 1"/></svg>
+
+  <a id="back" class="back" href="../" aria-label="Back to Projects">← Projects</a>
+
+  <section>
+    <h1 id="line" aria-live="polite">
+      <span class="without">As we sleep, <br class="wide"><b class="waves">slow waves</b> swell, <br><b class="blood">blood</b> makes room, <br class="wide">and <br class="narrow"><b class="csf">cerebrospinal fluid</b><br class="wide"> flows in.</span>
+      <span class="with">With a well-timed <br class="wide"><b class="sound">sound</b>, <br class="narrow"><b class="waves">slow waves</b><br class="wide"> grow, and more <br><b class="csf">cerebrospinal fluid</b><br class="wide"> flows in.</span>
+      <span class="other">At other moments, <br class="wide">the same <br class="narrow"><b class="sound">sound</b><br class="wide"> brings in no more <br><b class="csf">cerebrospinal fluid</b>.</span>
+      <span class="older">In older sleepers, <br class="wide"><b class="waves">slow waves</b><br class="narrow"> are often <br class="wide">weaker, and less <br><b class="csf">cerebrospinal fluid</b><br class="wide"> flows in.</span>
+    </h1>
+    <div id="play">
+      <button id="sound" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M3.6 9.8v4.4h2.9l4.4 3.7V6.1L6.5 9.8zM14.3 9.5a3.6 3.6 0 0 1 0 5M17 7a7.2 7.2 0 0 1 0 10"/><path class="stop" d="M8 8h8v8H8z"/></svg>
+        <span>Play a soft sound</span>
+      </button>
+      <div id="timing">
+        <input id="when" type="range" min="-180" max="180" step="10" value="0" aria-label="When the sound plays">
+        <svg viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true">
+          <linearGradient id="passing" gradientUnits="userSpaceOnUse" x2="72" spreadMethod="repeat"><stop offset="0" stop-opacity="0"/><stop offset=".25"/><stop offset=".32" stop-opacity="0"/><stop offset="1" stop-opacity="0"/></linearGradient>
+          <path d="M-22 8C-8.9 8 .9 41 14 41S36.9 8 50 8 72.9 41 86 41 108.9 8 122 8"/>
+          <path stroke="url(#passing)" d="M-22 8C-8.9 8 .9 41 14 41S36.9 8 50 8 72.9 41 86 41 108.9 8 122 8"/>
+        </svg>
+        <i></i><span>earlier</span><span>later</span>
+      </div>
+    </div>
+    <div id="sleeper" role="radiogroup" aria-label="Age of the sleeper" hidden>
+      <label><input type="radio" name="sleeper" value="young" autocomplete="off" checked><span>young</span></label>
+      <label><input type="radio" name="sleeper" value="older" autocomplete="off"><span>older</span></label>
+      <i aria-hidden="true">sleeper</i>
+    </div>
+  </section>
+  <button class="quiet" type="button" data-about command="show-modal" commandfor="about">About this simulation</button>
+
+  <dialog id="about" aria-labelledby="about-title">
+    <h2 id="about-title" tabindex="-1" autofocus>About this simulation</h2>
+    <h3>Simulated</h3>
+    <p>Your browser computes this motion from a simple model. It is not a recording of anyone.</p>
+    <h3>Based on research</h3>
+    <p>In deep sleep, slow waves sweep over the cortex, about one every second. Most of them start near the front of the brain and travel towards the back (<a href="https://doi.org/10.1523/JNEUROSCI.1318-04.2004">Massimini et al. 2004</a>).</p>
+    <p>Cerebrospinal fluid (CSF) flows into the brain in pulses, about one every 20 seconds in non-REM sleep. The slow waves are strongest about 6 seconds before each pulse, and the blood signal falls as the CSF comes in (<a href="https://doi.org/10.1126/science.aax5440">Fultz et al. 2019</a>). The study shows this order. It does not show that the slow waves cause the flow.</p>
+    <p>The skull leaves no room for blood and CSF to grow at once, so CSF flows in as blood volume falls, and back out as it rises. The scans measured only the inflow. The outflow is inferred.</p>
+    <p>In a 2026 study with younger adults, soft sounds at the peaks of slow waves made the waves stronger and increased the flow of CSF. Sounds at other moments did not increase it (<a href="https://doi.org/10.1126/scitranslmed.aea5469">Levitt et al. 2026</a>). The sound here is of the same kind, a 50-millisecond burst of pink noise. It plays only to the young sleeper, as in the study.</p>
+    <p>Another 2026 study compared the sleep of younger and older adults. In the older group, slow waves were weaker on average, the blood signal changed less, and the waves of CSF were smaller. Some older adults had CSF waves like those of younger ones (<a href="https://doi.org/10.1038/s43587-026-01270-4">Bailes, Williams et al. 2026</a>).</p>
+    <h3>Exaggerated and simplified</h3>
+    <p>The violet light shows where each slow wave is. A real one crosses the brain in about a tenth of a second. Here it takes about a second, so that you can see it.</p>
+    <p>How much the waves and the flow of CSF grow with the sound is chosen so that you can see it, and so is how quickly this fades when the sound moves away from the peak. Here, a wave is at its peak when it is halfway across the brain. The extra flow comes about 6 seconds after the strongest slow waves, as measured in sleep without sound.</p>
+    <p>How much weaker the waves and the flow are in the older sleeper is chosen as well. Both sleepers share one brain and one pace here. In the study, older adults had less grey matter and larger ventricles.</p>
+    <p>The vessels swell and the CSF travels much more here than in a real brain. Much of the real change in blood volume is in vessels too small to draw. In real sleep the slow waves do not pause between pulses, everything is less regular, and heartbeat and breathing move CSF too.</p>
+    <h3>The paths of the CSF</h3>
+    <p>The streaks run through the spaces in and around an average brain, most of them along paths from a simple flow calculation. They do not show measured flow. Through the third and lateral ventricles the CSF is drawn flowing one way. Everywhere else it goes back and forth.</p>
+    <h3>The anatomy</h3>
+    <p>The brain is an average of 152 adults. Its left half is drawn as glass, so that you can look inside. The vessels come from one person and were fitted to the average brain. Some are left out. The head is a generic model.</p>
+    <h3>Credits</h3>
+    <ul>
+      <li>Brain: MNI ICBM 152 template, 2009c. Copyright (C) 1993-2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University. Labels: CerebrA.</li>
+      <li>Vessels: <a href="https://doi.org/10.5281/zenodo.20487834">Causemann et al. 2026</a>, originally from Hodneland et al. 2019, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified and widened for this page.</li>
+      <li>Head: Blender Studio.</li>
+    </ul>
+    <form method="dialog"><button class="primary">Close</button></form>
+  </dialog>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
