@@ -57,6 +57,20 @@ button {
 }
 
 // -----------------------------------------------------------------------------
+// Wide screens
+// -----------------------------------------------------------------------------
+
+@media (min-width: 1600px) {
+  .container {
+    max-width: 1150px;
+  }
+
+  .scholar-home .home-intro {
+    max-width: 44rem;
+  }
+}
+
+// -----------------------------------------------------------------------------
 // Navbar
 // -----------------------------------------------------------------------------
 
@@ -183,17 +197,6 @@ footer.sticky-bottom {
 // -----------------------------------------------------------------------------
 // Homepage
 // -----------------------------------------------------------------------------
-
-@media (min-width: 1600px) {
-  // Keep the homepage header, content and footer aligned on wide screens.
-  body:has(.scholar-home) .container {
-    max-width: 1150px;
-  }
-
-  .scholar-home .home-intro {
-    max-width: 44rem;
-  }
-}
 
 .scholar-home {
   .home-hero {
