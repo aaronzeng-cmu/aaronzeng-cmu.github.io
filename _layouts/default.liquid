@@ -16,12 +16,12 @@
   </head>
 
   <!-- Body -->
-  <body class="site-page">
+  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
     <!-- Header -->
     {% include header.liquid %}
 
     <!-- Content -->
-    <main class="site-main{% unless page.layout == 'about' %} mt-5{% endunless %}">
+    <div class="container mt-5" role="main">
       {% if page.toc and page.toc.sidebar %}
         {% if page.toc.sidebar == 'right' %}
           <div class="row">
@@ -45,7 +45,7 @@
       {% else %}
         {{ content }}
       {% endif %}
-    </main>
+    </div>
 
     <!-- Footer -->
     {% include footer.liquid %}
