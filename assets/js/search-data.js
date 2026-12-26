@@ -51,6 +51,11 @@ ninja.data = [{
           description: "My weekly projects from MIT&#39;s How to Make (Almost) Anything in fall 2026, from laser cutting and electronics to a CNC-cut room divider.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/htmaa/";
+            },},{id: "projects-the-sleeping-brain",
+          title: 'The sleeping brain',
+          description: "A simulated sleeping brain you can turn in 3D. Slow waves, blood and cerebrospinal fluid move together, and a well-timed sound brings in more fluid.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/sleeping_brain/";
             },},{id: "projects-catch-the-slow-wave",
           title: 'Catch the slow wave',
           description: "A one-minute game where you tap just before the peak of each simulated sleep wave, then compare your timing with a computer&#39;s.",
