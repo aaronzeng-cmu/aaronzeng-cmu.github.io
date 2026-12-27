@@ -35,6 +35,8 @@ export class Sound {
         this.burst = pinkBurst(this.ctx);
       }
       this.gaps = [];
+      this.asked = performance.now();
+      this.from = this.ctx.currentTime;
       this.ctx.resume().catch(() => {});
     } catch {
       this.ctx = null; // no audio on this device: the loudspeaker still lights up
@@ -54,6 +56,11 @@ export class Sound {
 
   get ready() {
     return this.ctx?.state === 'running';
+  }
+
+  /** Some headphones take a second or more to start. True while the audio clock stands still, for two seconds at most. */
+  get waking() {
+    return !!this.ctx && this.ctx.currentTime < this.from + 0.1 && performance.now() < this.asked + 2000;
   }
 
   /** Called with every picture. The audio clock moves in steps, so the smallest gap of late is the true one. */

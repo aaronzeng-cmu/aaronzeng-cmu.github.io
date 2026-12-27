@@ -106,11 +106,12 @@ timing.addEventListener('pointercancel', (event) => {
 });
 when.addEventListener('input', () => { timing.dataset.moved = ''; aim(Number(when.value)); });
 
-/** Whenever the sound or the sleeper changes, the story starts over, so that one can compare. The light dims meanwhile. */
+/** Whenever the sound or the sleeper changes, the story starts over, so that one can compare. The light dims meanwhile,
+    and stays low until the first sound can be heard. */
 function change(step) {
   const settled = wanted === sounding && (!wanted || aimed === late) && old === older;
   bright = settled ? Math.min(1, bright + step / 0.6) : Math.max(0, bright - step / 0.3);
-  if (bright > 0) return;
+  if (bright > 0 || (wanted && sound.waking)) return;
   clock = due = START;
   takeOver();
 }
