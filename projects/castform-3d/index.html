@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Castform, taken apart</title>
+<meta name="description" content="A 3D model of my Castform machine. Turn it, pull it apart and switch the weather.">
+<meta name="theme-color" content="#f8ecd2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='20' width='24' height='8' rx='2' fill='%2323303a'/%3E%3Crect x='14' y='6' width='4' height='15' fill='%2323303a'/%3E%3Ccircle cx='16' cy='24' r='1.8' fill='%23ff9114'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #1b2a35; --quiet: #44535f; --line: rgba(27, 42, 53, .2); --accent: #1a62d6;
+    --sky: #fcf3df; --ground: #efd9b0; --panel: rgba(255, 252, 245, .78);
+    font: 400 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink);
+  }
+  body[data-weather=rainy] { --sky: #dde6ed; --ground: #aebfcd; --panel: rgba(246, 250, 253, .76); }
+  body[data-weather=snowy] { --sky: #f4f8fb; --ground: #ccdce8; --panel: rgba(255, 255, 255, .8); }
+  * { box-sizing: border-box; margin: 0; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; } /* quick taps on the arrows don't zoom the page */
+  body { background: var(--ground); -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+  /* Two stacked skies let the background fade from one weather to the next. */
+  body::before { content: ""; position: fixed; inset: 0; background: linear-gradient(var(--sky) 35%, transparent); }
+  body, body::before { transition: background-color .7s; }
+  #view { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; opacity: 0; transition: opacity .5s; outline: none; }
+  #view:active { cursor: grabbing; }
+  .ready #view { opacity: 1; }
+  body:has(#view:focus-visible)::after { content: ""; position: fixed; inset: 0; box-shadow: inset 0 0 0 3px var(--accent); pointer-events: none; }
+  svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  button { font: inherit; color: inherit; cursor: pointer; padding: 0; }
+
+  /* The page's own background once more, over the model's edges, so the words stay readable when it is zoomed in. */
+  #veil { position: fixed; inset: 0; pointer-events: none; background: linear-gradient(var(--sky) 35%, transparent) var(--ground); transition: background-color .7s;
+    --soft: 14px; --cut: linear-gradient(#000 var(--top, 0px), transparent calc(var(--top, 0px) + var(--soft)), transparent calc(var(--low, 100vh) - var(--soft)), #000 calc(var(--low, 100vh) + 6px)); -webkit-mask: var(--cut); mask: var(--cut); }
+  .close #veil { --soft: 60px; }
+
+  /* Narrow windows: words on top, the model in the middle, controls along the bottom. */
+  #label { position: fixed; left: 0; top: 0; width: 100%; padding: max(12px, env(safe-area-inset-top)) 18px 0; pointer-events: none; }
+  #home { position: relative; display: block; width: fit-content; font-size: .84rem; line-height: 20px; color: var(--quiet); text-decoration: none; white-space: nowrap; pointer-events: auto; } /* the way back to the website */
+  #home::after { content: ""; position: absolute; inset: -12px -14px; } /* room for a finger */
+  #home:hover { color: var(--ink); }
+  h1 { font-size: min(1.28rem, 10vw - 15px); line-height: 30px; letter-spacing: -.01em; font-weight: 700; } /* clear of the round buttons down to 320 px */
+  #about { margin-top: 2px; font-size: .96rem; line-height: 1.42; }
+  .picked #about { min-height: 8.3rem; } /* room for the longest description, so the model stays put from part to part */
+  h2 { font-size: 1.05rem; line-height: 1.3; font-weight: 650; color: var(--accent); }
+  #text { color: var(--quiet); text-wrap: pretty; }
+  .small { margin-top: 2px; font-size: .84rem; color: var(--quiet); }
+  #steps { position: absolute; top: calc(max(12px, env(safe-area-inset-top)) + 3px); right: 16px; display: flex; gap: 8px; }
+  #steps button, #sound { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); pointer-events: auto; }
+
+  #controls { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 2px; padding: 4px 18px max(16px, env(safe-area-inset-bottom)); }
+  #apart-words { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  #apart-words label { font-weight: 650; white-space: nowrap; }
+  #step { color: var(--quiet); font-size: .9rem; text-align: right; }
+  #apart { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; background: none; cursor: pointer; }
+  #apart::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--ink) var(--fill, 0%), var(--line) var(--fill, 0%)); }
+  #apart::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--ink) var(--fill, 0%), var(--line) var(--fill, 0%)); }
+  #apart::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px; border: 0; border-radius: 50%; background: var(--ink); box-shadow: 0 2px 6px rgba(27, 42, 53, .35); }
+  #apart::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--ink); box-shadow: 0 2px 6px rgba(27, 42, 53, .35); }
+  #second { display: flex; gap: 10px; align-items: center; }
+  #weather { flex: 1; min-width: 0; display: flex; border: 1px solid var(--line); border-radius: 26px; padding: 3px; background: var(--panel); }
+  #weather legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #weather label { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; height: 44px; padding: 0 6px; border-radius: 22px; cursor: pointer; }
+  #weather input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  #weather label:has(:checked) { background: var(--ink); color: #fff; }
+  #sneeze { flex: none; display: flex; align-items: center; justify-content: center; gap: 7px; height: 52px; padding: 0 16px; border: 1px solid var(--line); border-radius: 26px; background: var(--panel); }
+  .either { display: grid; justify-items: center; } /* both words keep their space, so nothing shifts when they trade places */
+  .either > * { grid-area: 1 / 1; }
+  :not(.sneezing) > .either > :last-child, .sneezing > .either > :first-child { visibility: hidden; }
+  .sneezing svg { animation: achoo .4s ease-out; }
+  @keyframes achoo { 35% { transform: rotate(-16deg) scale(1.25); } 65% { transform: rotate(9deg) scale(1.1); } }
+  #sound[aria-pressed=false] .waves, #sound[aria-pressed=true] .off { display: none; }
+  :is(button, #home):focus-visible, #weather label:has(:focus-visible), #apart:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 22px; }
+  #apart:focus-visible { outline-offset: -4px; }
+
+  #bubble { position: fixed; left: 0; top: 0; padding: 6px 14px 8px; border-radius: 19px; background: #fff; font-weight: 650; white-space: nowrap; pointer-events: none; opacity: 0; filter: drop-shadow(0 3px 8px rgba(27, 42, 53, .24)); transform-origin: 105% 75%; }
+  #bubble::after { content: ""; position: absolute; right: -9px; bottom: 8px; border: solid transparent; border-width: 5px 0 7px 11px; border-left-color: #fff; }
+  #bubble.right { transform-origin: -5% 75%; }
+  #bubble.right::after { right: auto; left: -9px; border-width: 5px 11px 7px 0; border-right-color: #fff; }
+  #bubble.astray::after { display: none; }
+
+  #wait, .sorry { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; padding: 32px; pointer-events: none; }
+  .ready #wait, .no-3d #wait, body:not(.no-3d) #no-3d { display: none; }
+  :is(.no-3d, .failed) :is(#about, #steps, #controls) { display: none; }
+
+  /* Wide windows, and phones on their side: words on the left, controls in one row. */
+  @media (min-width: 960px), (min-width: 560px) and (max-height: 560px) {
+    :root { --beside: 1; }
+    #veil { --cut: linear-gradient(90deg, #000 calc(var(--left, 0px) - 16px), transparent calc(var(--left, 0px) - 16px + var(--soft))), linear-gradient(transparent calc(var(--low, 100vh) - var(--soft)), #000 calc(var(--low, 100vh) + 6px)); }
+    #label { width: 364px; padding: 30px 12px 0 48px; }
+    #home { margin-bottom: 10px; font-size: .92rem; }
+    h1 { font-size: 2.1rem; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+    #about { margin-top: 22px; font-size: 1rem; line-height: 1.5; }
+    .picked #about { min-height: 0; }
+    h2 { font-size: 1.22rem; }
+    .small { margin-top: 6px; }
+    #steps { position: static; margin-top: 20px; }
+    #controls { flex-direction: row; align-items: flex-end; justify-content: center; gap: 32px; padding: 12px 48px max(32px, env(safe-area-inset-bottom)); }
+    #apart-box { flex: 1; max-width: 460px; }
+    #second, #weather, #weather label { flex: none; }
+    #weather label { min-width: 90px; padding: 0 12px; }
+  }
+  @media (min-width: 1280px) { #controls { left: 364px; padding-left: 12px; } }
+  @media (min-width: 560px) and (max-height: 560px) {
+    #label { width: calc(346px + max(18px, env(safe-area-inset-left))); padding: 10px 8px 0 max(18px, env(safe-area-inset-left)); }
+    #home { margin: 0; font-size: .84rem; }
+    h1 { font-size: 1.28rem; line-height: 30px; }
+    #about { margin-top: 2px; font-size: .92rem; line-height: 1.4; }
+    h2 { font-size: 1.05rem; }
+    .small { margin-top: 2px; }
+    #steps { position: absolute; top: 13px; margin: 0; }
+    #controls { left: 0; gap: 20px; padding: 0 max(18px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); }
+    #apart-box { max-width: none; }
+  }
+  /* Small phones on their side: slightly smaller words, so the longest description stays clear of the slider. */
+  @media (min-width: 560px) and (max-height: 320px) {
+    #about { margin-top: 0; font-size: .84rem; line-height: 1.35; }
+    .small { font-size: .78rem; }
+  }
+  /* Phones, upright or on their side: each picture sits above its word, so everything still fits in one row. */
+  @media (max-width: 519px), (min-width: 560px) and (max-height: 560px) {
+    #second { gap: 8px; }
+    #weather label, #sneeze { flex-direction: column; gap: 2px; font-size: .8rem; line-height: 1.15; }
+    #weather label { min-width: 0; height: 48px; padding: 0 9px; border-radius: 21px; }
+    #sneeze { height: 56px; padding: 0 11px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, ::before { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body data-weather="sunny">
+<canvas id="view" tabindex="0" role="img" aria-label="3D model of the Castform machine. Arrow keys turn it. Plus and minus zoom."></canvas>
+<div id="veil"></div>
+<output id="bubble" for="sneeze"></output>
+<p id="wait">Loading the model…</p>
+<p id="no-3d" class="sorry">This browser can’t show 3D graphics, so the model can’t load here. Please try another browser.</p>
+
+<header id="label">
+  <a id="home" href="../" aria-label="Back to Projects">← Projects</a>
+  <h1>Castform, taken apart</h1>
+  <div id="about" aria-live="polite">
+    <h2 id="name" hidden></h2>
+    <p id="text">Drag to turn it. Slide to pull it apart. Tap any part to see what it does.</p>
+    <p id="stand-in" class="small" hidden>Shown as a simplified shape.</p>
+  </div>
+  <div id="steps">
+    <button id="back" type="button" aria-label="Previous part"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg></button>
+    <button id="next" type="button" aria-label="Next part"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg></button>
+  </div>
+</header>
+
+<main id="controls">
+  <div id="apart-box">
+    <div id="apart-words"><label for="apart">Pull apart</label><output id="step" for="apart">In one piece</output></div>
+    <input id="apart" type="range" min="0" max="1" step="0.01" value="0">
+  </div>
+  <div id="second">
+    <fieldset id="weather">
+      <legend>Weather</legend>
+      <label><input type="radio" name="weather" value="sunny" checked><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v1.8M10 16.4v1.8M1.8 10h1.8M16.4 10h1.8M4.2 4.2l1.3 1.3M14.5 14.5l1.3 1.3M4.2 15.8l1.3-1.3M14.5 5.5l1.3-1.3"/></svg>Sunny</label>
+      <label><input type="radio" name="weather" value="rainy"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.4 11.6a3.3 3.3 0 0 1 .3-6.5 4.6 4.6 0 0 1 8.8 1.2 2.7 2.7 0 0 1 .1 5.3zM7 15l-.8 2.4M10.6 15l-.8 2.4M14.2 15l-.8 2.4"/></svg>Rainy</label>
+      <label><input type="radio" name="weather" value="snowy"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M3.1 6l13.8 8M16.9 6 3.1 14M8 3.6l2 1.8 2-1.8M8 16.4l2-1.8 2 1.8"/></svg>Snowy</label>
+    </fieldset>
+    <button id="sneeze" type="button"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.4 2.2c.3 3.4-1.4 5.4-3.6 8.2-1.2 1.6-.3 3.6 1.7 3.6h2.2M12.6 11.4l5-2.4M13 14.2h5.4M12.4 16.8l4.6 1.6"/></svg><span class="either"><span>Sneeze</span><span>Achoo!</span></span></button>
+    <button id="sound" type="button" aria-pressed="true" aria-label="Sound" title="Sound on or off"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 8.5v5h3.4l4.6 4V4.5l-4.6 4z"/><path class="waves" d="M14.2 8.2a4 4 0 0 1 0 5.6M16.8 5.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="m14.5 8.7 4.6 4.6M19.1 8.7l-4.6 4.6"/></svg></button>
+  </div>
+</main>
+
+<noscript><style>#wait, #controls, #steps, #about { display: none !important; }</style><p class="sorry">This page needs JavaScript to show the 3D model.</p></noscript>
+<script>
+  function lost() {
+    document.getElementById('wait').textContent = 'The model didn’t load. Please check your connection and reload the page.';
+    document.body.classList.add('failed');
+  }
+</script>
+<script src="machine.min.js" defer onerror="lost()"></script>
+<script src="app.min.js" defer onerror="lost()"></script>
+</body>
+</html>

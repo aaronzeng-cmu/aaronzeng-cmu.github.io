@@ -28,6 +28,17 @@
               {% endif %}
             </div>
           {% endif %}
+          {% if project.model %}
+            <div class="ml-3">
+              <a
+                class="d-inline-block p-2 m-n2"
+                href="{{ project.model | relative_url }}"
+                title="3D Model"
+                aria-label="3D model of {{ project.title }}"
+                ><i class="fa-solid fa-cube"></i
+              ></a>
+            </div>
+          {% endif %}
         </div>
       </div>
     </div>
