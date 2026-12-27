@@ -10,6 +10,7 @@ import { EVERY, cycle, effect } from './waves.js';
 const $ = (id) => document.getElementById(id);
 const page = $('page'), canvas = $('scene'), hint = $('hint'), line = $('line'), button = $('sound'), note = $('about');
 const timing = $('timing'), when = $('when'), dot = timing.querySelector('i');
+const named = line.querySelectorAll('b'); // the words for what one can see and hear
 const light = timing.querySelector('path + path'), passing = $('passing'); // on the small wave, and where it is
 const sleeper = $('sleeper'), [young] = sleeper.querySelectorAll('input');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -139,7 +140,7 @@ function giveUp(reason) {
   $('still').src = $('still').dataset.src;
   $('still').hidden = false;
   page.dataset.line = 'without'; // the line that goes with the picture
-  line.removeAttribute('style');
+  for (const lit of [line, ...named]) lit.removeAttribute('style');
   canvas.hidden = button.hidden = sleeper.hidden = true;
   sound.stop();
   scene = null;
@@ -176,6 +177,16 @@ function pace(gap) {
   if (!scene.ease(average)) giveUp('this device draws it too slowly');
 }
 
+/** The words glow with what they name, and the dot with the sound. */
+function glow({ strong, blood, since }) {
+  const heard = Math.exp(-since / 0.26), strength = { waves: strong, blood, csf: 1 - blood, sound: heard };
+  for (const word of named) {
+    word.style.opacity = (1 - 0.28 * (1 - strength[word.className])).toFixed(3);
+    word.style.textShadow = `0 0 ${(22 * strength[word.className]).toFixed(1)}px`;
+  }
+  dot.style.boxShadow = `0 0 0 4px var(--night), 0 0 ${(26 * heard).toFixed(1)}px ${(9 * heard).toFixed(1)}px var(--tone)`;
+}
+
 function frame(stamp) {
   if (!scene) return;
   requestAnimationFrame(frame);
@@ -208,12 +219,9 @@ function frame(stamp) {
     button.hidden = sleeper.hidden = false;
     placeHint(); // they have pushed the text up
   }
-  const heard = Math.exp(-now.since / 0.26);
-  for (const [name, value] of [['--waves', now.strong], ['--blood', now.blood], ['--sound', heard]]) line.style.setProperty(name, value.toFixed(2));
+  glow(now);
   line.style.opacity = smooth(bright).toFixed(2);
-  if (!sounding) return;
-  dot.style.setProperty('--sound', heard.toFixed(2));
-  if (calm) return;
+  if (!sounding || calm) return;
   const { phase, away } = cycle(at); // the light is at the peak of the small wave when the wave in the brain is
   passing.setAttribute('gradientTransform', `translate(${(32 + 72 * phase).toFixed(1)})`);
   light.style.opacity = (Math.min(1, 0.3 + now.strong) * Math.min(1, Math.max(0, (0.95 - away) / 0.2))).toFixed(2);

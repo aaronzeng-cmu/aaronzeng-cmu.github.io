@@ -48,11 +48,11 @@ h1 {
 }
 h1 > span + span, #page:not([data-line="without"]) .without { display: none; }
 #page[data-line="with"] .with, #page[data-line="other"] .other, #page[data-line="older"] .older { display: inline; }
-/* The words glow with what they name. No sums in calc(): the website's minifier would break them. */
-h1 b { --bright: var(--blood, .5); font-weight: inherit; color: var(--artery); white-space: nowrap; opacity: calc(1 - .28 * (1 - var(--bright))); text-shadow: 0 0 calc(22px * var(--bright)) currentColor; }
-h1 .waves { --bright: var(--waves, .5); color: var(--wave); }
-h1 .csf { --bright: calc(1 - var(--blood, .5)); color: var(--csf); }
-h1 .sound { --bright: var(--sound, 0); color: var(--tone); }
+/* The words glow with what they name. js/main.js works out how much: the website's minifiers break variables in calc(). */
+h1 b { font-weight: inherit; color: var(--artery); white-space: nowrap; opacity: .86; text-shadow: 0 0 11px currentColor; }
+h1 .waves { color: var(--wave); }
+h1 .csf { color: var(--csf); }
+h1 .sound { color: var(--tone); }
 .narrow { display: none; }
 
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -98,7 +98,7 @@ button, #sleeper { touch-action: manipulation; }
 #timing path + path { stroke-width: 4px; opacity: 0; }
 #timing i {
   position: absolute; width: 18px; height: 18px; margin: -9px; border-radius: 50%;
-  background: var(--tone); box-shadow: 0 0 0 4px var(--night), 0 0 calc(26px * var(--sound, 0)) calc(9px * var(--sound, 0)) var(--tone);
+  background: var(--tone); box-shadow: 0 0 0 4px var(--night); /* and a glow, from js/main.js */
   animation: sway 1.5s 6s ease-in-out; /* it can be moved */
 }
 @keyframes sway { 20%, 45% { left: 44%; translate: 0 1px; } 60%, 85% { left: 56%; translate: 0 1px; } }
